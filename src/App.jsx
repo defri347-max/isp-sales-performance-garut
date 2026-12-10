@@ -83,8 +83,11 @@ const [editingSpvId, setEditingSpvId] = useState(null);
 
   async function loadAccounts() {
     const { data, error } = await supabase.functions.invoke('manage-spv-accounts', { method: 'GET' });
-    if (error || data?.error) setMessage(data?.error || 'Gagal memuat akun SPV. Silakan coba lagi.');
-    else { setAccounts(data?.accounts || []); setSignupRequests(data?.requests || []); }
+    if (error || data?.error) {
+      console.warn('Akun SPV tidak dapat dimuat:', data?.error || error);
+      return;
+    }
+    setAccounts(data?.accounts || []); setSignupRequests(data?.requests || []);
   }
 
   async function createSpvAccount(e) {
