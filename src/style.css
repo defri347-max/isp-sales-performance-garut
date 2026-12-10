@@ -83,3 +83,36 @@ button{touch-action:manipulation}
  .stat strong{font-size:21px}
  .sidebar .brand-logo span{display:none}
 }
+
+
+/* SALES MONITORING — blue & slate identity */
+:root{font-family:Inter,ui-sans-serif,system-ui,Arial;color:#344256;background:#eef2f6}
+body{background:#eef2f6;color:#344256}
+.center{background:linear-gradient(135deg,#e8edf3,#f8fafc)}
+h1{color:#263b55}
+h2{color:#344a63}
+.brand-logo{color:#f7f9fc}
+.brand-logo svg{width:58px;height:50px}
+.brand-logo strong{font-size:15px;letter-spacing:.5px}
+.brand-logo small{color:#c6d1de;letter-spacing:1.8px}
+.sidebar{background:linear-gradient(180deg,#344b65,#26384d);border-right:1px solid #26384d}
+.sidebar>small{color:#c1cfdd}
+.nav{color:#e1e8f0}
+.nav.active,.nav:hover{background:#ffffff20;color:#fff}
+.content{color:#344256}
+.eyebrow{color:#647b96}
+.stat{border-top-color:#647b96}
+.stat svg{color:#647b96}
+.stat strong{color:#344a63}
+.stat-button:hover{border-color:#8294a9;box-shadow:0 10px 24px #344a6318}
+.primary{background:#526b86;box-shadow:0 4px 10px #344a6324}
+.primary:hover{background:#405872}
+.secondary{background:#e8edf3;color:#405872;border-color:#cbd5e0}
+input:focus,select:focus,textarea:focus{border-color:#71869e;box-shadow:0 0 0 3px #71869e20}
+.eyebrow{color:#60758e}
+.pill{background:#e8edf3;color:#526b86}
+.notice{background:#edf2f7;border-color:#d4dde7;color:#405872}
+th{background:#f2f5f8}
+.panel{border-color:#dce3eb;box-shadow:0 8px 24px #344a6309}
+.rank strong{color:#526b86}
+@media(max-width:900px){.sidebar{background:linear-gradient(90deg,#344b65,#26384d);border-bottom:1px solid #26384d}}
