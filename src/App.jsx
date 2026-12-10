@@ -19,7 +19,7 @@ function BrandLogo({ compact = false }) {
 export default function App() {
   const [session, setSession] = useState(null);
   const [profile, setProfile] = useState(null);
-  const [email, setEmail] = useState('');
+  const [username, setUsername] = useState('');
   const [password, setPassword] = useState('');
   const [spv, setSpv] = useState([]);
   const [ae, setAe] = useState([]);
@@ -107,8 +107,16 @@ function startEditSPV(person) {
 
   async function signIn(e) {
     e.preventDefault(); setMessage('');
-    const { error } = await supabase.auth.signInWithPassword({ email, password });
-    if (error) setMessage(error.message);
+    const { data, error } = await supabase.functions.invoke('username-login', { body: { username, password } });
+    if (error || !data?.access_token || !data?.refresh_token) {
+      setMessage(data?.error || error?.message || 'Username atau password salah.');
+      return;
+    }
+    const { error: sessionError } = await supabase.auth.setSession({
+      access_token: data.access_token,
+      refresh_token: data.refresh_token
+    });
+    if (sessionError) setMessage(sessionError.message);
   }
   async function addAE(e) {
     e.preventDefault();
@@ -212,7 +220,7 @@ function startEditSPV(person) {
   const ranking = useMemo(() => ae.map(person => ({ ...person, so: entries.filter(x => x.ae_id === person.id && x.sales_date?.startsWith(monthPrefix)).reduce((s, x) => s + Number(x.so_count || 0), 0) })).sort((a,b) => b.so-a.so), [ae, entries, monthPrefix]);
 
   if (!supabase) return <main className="center"><section className="panel"><h1>ISP Sales Performance</h1><p>Konfigurasi Supabase belum diisi.</p><p>Buat file <code>.env</code> berdasarkan <code>.env.example</code>, lalu isi URL dan publishable key Supabase.</p></section></main>;
-  if (!session) return <main className="center"><form className="panel login" onSubmit={signIn}><BrandLogo /><h1>Masuk ke Dashboard</h1><p>Gunakan akun yang sudah terdaftar di Supabase Auth.</p><label>Email<input type="email" value={email} onChange={e=>setEmail(e.target.value)} required /></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required /></label><button className="primary">Masuk</button>{message && <p className="notice">{message}</p>}</form></main>;
+  if (!session) return <main className="center"><form className="panel login" onSubmit={signIn}><BrandLogo /><h1>Masuk ke Dashboard</h1><p>Masuk menggunakan username dan password yang diberikan Admin.</p><label>Username<input type="text" autoComplete="username" value={username} onChange={e=>setUsername(e.target.value)} required /></label><label>Password<input type="password" value={password} onChange={e=>setPassword(e.target.value)} required /></label><button className="primary">Masuk</button>{message && <p className="notice">{message}</p>}</form></main>;
 
   return <div className="app"><aside className="sidebar"><BrandLogo /><small>SALES PERFORMANCE</small>{[['dashboard','Dashboard'],['sales','Input SO'],['editso','Edit SO'],...(profile?.role === 'admin' ? [['ae','Data AE'],['spv','Data SPV']] : []),['report','Ranking'],['export','Export Data'],['coaching','Coaching & Solusi']].map(([id,label])=><button key={id} className={tab===id?'nav active':'nav'} onClick={()=>setTab(id)}>{label}</button>)}<button className="nav logout" onClick={()=>supabase.auth.signOut()}><LogOut size={16}/> Keluar</button></aside>
     <main className="content"><header><div><p className="eyebrow">XL HOME GARUT • SALES PERFORMANCE · {profile?.role === 'admin' ? 'ADMIN' : 'SPV'}</p><h1>{tab==='dashboard'?'Dashboard Monitoring':tab==='sales'?'Input Sales Order':tab==='editso'?'Edit Sales Order':tab==='ae'?'Data Account Executive':tab==='spv'?'Data SPV':tab==='export'?'Export Data':tab==='coaching'?'Coaching & Solusi':'Ranking Performa AE'}</h1>{profile?.role === 'spv' && <p className="eyebrow">TIM: {spv.find(x=>x.id===profile.spv_id)?.name || 'SPV'}</p>}</div><button className="secondary" onClick={loadData}><RefreshCw size={16}/> Refresh</button></header>
