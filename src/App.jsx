@@ -49,6 +49,36 @@ const [editingSpvId, setEditingSpvId] = useState(null);
     }
     setLoading(false);
   }
+  async function saveSPV(e) {
+  e.preventDefault();
+  const name = spvForm.name.trim();
+
+  if (!name) {
+    setMessage('Nama SPV wajib diisi.');
+    return;
+  }
+
+  const query = editingSpvId
+    ? supabase.from('spv').update({ name }).eq('id', editingSpvId)
+    : supabase.from('spv').insert({ name });
+
+  const { error } = await query;
+
+  if (error) {
+    setMessage(error.message);
+  } else {
+    setMessage(editingSpvId ? 'SPV berhasil diperbarui.' : 'SPV berhasil ditambahkan.');
+    setSpvForm({ name: '' });
+    setEditingSpvId(null);
+    await loadData();
+  }
+}
+
+function startEditSPV(person) {
+  setEditingSpvId(person.id);
+  setSpvForm({ name: person.name });
+  setTab('spv');
+}
 
   async function signIn(e) {
     e.preventDefault(); setMessage('');
