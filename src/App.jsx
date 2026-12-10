@@ -98,7 +98,7 @@ const [editingSpvId, setEditingSpvId] = useState(null);
     e.preventDefault(); setMessage('');
     if (passwordChange.next.length < 8) { setMessage('Password baru minimal 8 karakter.'); return; }
     if (passwordChange.next !== passwordChange.confirm) { setMessage('Konfirmasi password baru tidak sama.'); return; }
-    const { error } = await supabase.auth.updateUser({ password: passwordChange.next, current_password: passwordChange.current });
+    const { error } = await supabase.functions.invoke('change-own-password', { body: { current_password: passwordChange.current, new_password: passwordChange.next } });
     if (error) { setMessage(error.message || 'Password gagal diubah. Periksa password saat ini.'); return; }
     setPasswordChange({ current: '', next: '', confirm: '' });
     setMessage('Password akun berhasil diubah. Gunakan password baru saat login berikutnya.');
