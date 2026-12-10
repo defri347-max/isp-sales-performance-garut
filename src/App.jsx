@@ -83,7 +83,7 @@ const [editingSpvId, setEditingSpvId] = useState(null);
 
   async function loadAccounts() {
     const { data, error } = await supabase.functions.invoke('manage-spv-accounts', { method: 'GET' });
-    if (error || data?.error) setMessage(data?.error || error?.message || 'Gagal memuat akun SPV.');
+    if (error || data?.error) setMessage(data?.error || 'Gagal memuat akun SPV. Silakan coba lagi.');
     else { setAccounts(data?.accounts || []); setSignupRequests(data?.requests || []); }
   }
 
@@ -94,7 +94,7 @@ const [editingSpvId, setEditingSpvId] = useState(null);
       body: accountForm
     });
     if (error || data?.error) {
-      setMessage(data?.error || error?.message || 'Gagal membuat akun SPV.');
+      setMessage(data?.error || 'Gagal membuat akun SPV. Silakan coba lagi.');
       return;
     }
     setMessage('Akun ' + data.username + ' berhasil dibuat untuk tim ' + data.spv_name + '.');
@@ -137,7 +137,7 @@ function startEditSPV(person) {
     e.preventDefault(); setMessage('');
     const { data, error } = await supabase.functions.invoke('username-login', { body: { username, password } });
     if (error || !data?.access_token || !data?.refresh_token) {
-      setMessage(data?.error || error?.message || 'Username atau password salah.');
+      setMessage(data?.error || 'Username atau password salah. Periksa kembali data login.');
       return;
     }
     const { error: sessionError } = await supabase.auth.setSession({
@@ -149,7 +149,7 @@ function startEditSPV(person) {
   async function registerSpv(e) {
     e.preventDefault(); setMessage('');
     const { data, error } = await supabase.functions.invoke('spv-self-register', { body: signupForm });
-    if (error || data?.error) { setMessage(data?.error || error?.message || 'Pendaftaran gagal.'); return; }
+    if (error || data?.error) { setMessage(data?.error || 'Pendaftaran gagal. Silakan coba lagi.'); return; }
     setMessage(data?.message || 'Pendaftaran terkirim. Tunggu persetujuan Admin.');
     setSignupForm({ username: '', password: '', spv_id: '' });
     setShowSignup(false);
@@ -157,7 +157,7 @@ function startEditSPV(person) {
   async function reviewSignup(requestId, action) {
     setMessage('');
     const { data, error } = await supabase.functions.invoke('manage-spv-accounts', { body: { action, request_id: requestId } });
-    if (error || data?.error) { setMessage(data?.error || error?.message || 'Gagal memproses pendaftaran.'); return; }
+    if (error || data?.error) { setMessage(data?.error || 'Gagal memproses pendaftaran. Silakan coba lagi.'); return; }
     setMessage(data?.message || 'Pendaftaran diproses.');
     await loadAccounts();
   }
