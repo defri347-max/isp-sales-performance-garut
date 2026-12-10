@@ -5,3 +5,5 @@
 .pill.low{background:#fff0ed;color:#c2412d}
 .pill.good{background:#e7f8ef;color:#16804a}
 @media(max-width:560px){.export-actions{display:grid}.export-actions button{width:100%}}
+
+.signup-toggle{width:100%;margin-top:12px}
