@@ -19,6 +19,7 @@ const [editingSpvId, setEditingSpvId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [form, setForm] = useState({ spv_id: '', name: '', level: 'PRO' });
+  const [editingAeId, setEditingAeId] = useState(null);
   const [sale, setSale] = useState({ ae_id: '', sales_date: today, so_count: 1, customer_name: '', notes: '' });
 
   useEffect(() => {
@@ -90,6 +91,29 @@ function startEditSPV(person) {
     const { error } = await supabase.from('ae').insert({ spv_id: form.spv_id, name: form.name.trim(), level: form.level });
     if (error) setMessage(error.message); else { setForm(f => ({ ...f, name: '' })); setMessage('AE berhasil ditambahkan.'); loadData(); }
   }
+
+  async function updateAE(e) {
+    e.preventDefault();
+    const { error } = await supabase.from('ae').update({
+      spv_id: form.spv_id,
+      name: form.name.trim(),
+      level: form.level
+    }).eq('id', editingAeId);
+    if (error) {
+      setMessage(error.message);
+    } else {
+      setMessage('Data AE berhasil diperbarui.');
+      setEditingAeId(null);
+      setForm({ spv_id: spv[0]?.id || '', name: '', level: 'PRO' });
+      await loadData();
+    }
+  }
+
+  function startEditAE(person) {
+    setEditingAeId(person.id);
+    setForm({ spv_id: person.spv_id, name: person.name, level: person.level });
+    setTab('ae');
+  }
   async function addSale(e) {
     e.preventDefault();
     const { error } = await supabase.from('sales_entries').insert({ ...sale, so_count: Number(sale.so_count) });
@@ -109,7 +133,7 @@ function startEditSPV(person) {
     {message && <div className="notice">{message}</div>}
     {tab==='dashboard' && <><div className="cards"><article className="stat"><Users/><span>Total AE aktif</span><strong>{ae.length}</strong></article><article className="stat"><Target/><span>Total SO bulan ini</span><strong>{monthSO}</strong></article><article className="stat"><TrendingUp/><span>Total SO tercatat</span><strong>{totalSO}</strong></article><article className="stat"><Activity/><span>Jumlah SPV</span><strong>{spv.length}</strong></article></div><section className="panel"><div className="section-head"><h2>Performa AE bulan ini</h2><span>{monthPrefix}</span></div><div className="table-wrap"><table><thead><tr><th>Ranking</th><th>Nama AE</th><th>Level</th><th>SPV</th><th>Total SO</th></tr></thead><tbody>{ranking.map((x,i)=><tr key={x.id}><td>#{i+1}</td><td>{x.name}</td><td><span className="pill">{x.level}</span></td><td>{x.spv?.name || '-'}</td><td><b>{x.so}</b></td></tr>)}{!ranking.length&&<tr><td colSpan="5">Belum ada data AE. Tambahkan melalui menu Data AE.</td></tr>}</tbody></table></div></section></>}
     {tab==='sales' && <section className="panel form-panel"><h2>Catat Sales Order</h2><form onSubmit={addSale}><label>Nama AE<select value={sale.ae_id} onChange={e=>setSale({...sale,ae_id:e.target.value})} required><option value="">Pilih AE</option>{ae.map(x=><option key={x.id} value={x.id}>{x.name} — {x.level}</option>)}</select></label><label>Tanggal<input type="date" value={sale.sales_date} onChange={e=>setSale({...sale,sales_date:e.target.value})}/></label><label>Jumlah SO<input type="number" min="0" value={sale.so_count} onChange={e=>setSale({...sale,so_count:e.target.value})} required/></label><label>Nama pelanggan (opsional)<input value={sale.customer_name} onChange={e=>setSale({...sale,customer_name:e.target.value})}/></label><label>Catatan (opsional)<textarea value={sale.notes} onChange={e=>setSale({...sale,notes:e.target.value})}/></label><button className="primary"><Plus size={16}/> Simpan SO</button></form></section>}
-    {tab==='ae' && <><section className="panel form-panel"><h2>Tambah Account Executive</h2><form onSubmit={addAE}><label>SPV<select value={form.spv_id} onChange={e=>setForm({...form,spv_id:e.target.value})} required><option value="">Pilih SPV</option>{spv.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label><label>Nama AE<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Masukkan nama AE" required/></label><label>Level<select value={form.level} onChange={e=>setForm({...form,level:e.target.value})}>{levels.map(x=><option key={x}>{x}</option>)}</select></label><button className="primary"><Plus size={16}/> Tambah AE</button></form></section><section className="panel"><h2>Daftar AE</h2><div className="table-wrap"><table><thead><tr><th>Nama</th><th>Level</th><th>SPV</th></tr></thead><tbody>{ae.map(x=><tr key={x.id}><td>{x.name}</td><td>{x.level}</td><td>{x.spv?.name}</td></tr>)}</tbody></table></div></section></>}
+    {tab==='ae' && <><section className="panel form-panel"><h2>{editingAeId ? 'Edit Account Executive' : 'Tambah Account Executive'}</h2><form onSubmit={editingAeId ? updateAE : addAE}><label>SPV<select value={form.spv_id} onChange={e=>setForm({...form,spv_id:e.target.value})} required><option value="">Pilih SPV</option>{spv.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</select></label><label>Nama AE<input value={form.name} onChange={e=>setForm({...form,name:e.target.value})} placeholder="Masukkan nama AE" required/></label><label>Level<select value={form.level} onChange={e=>setForm({...form,level:e.target.value})}>{levels.map(x=><option key={x}>{x}</option>)}</select></label><button className="primary"><Plus size={16}/> {editingAeId ? 'Simpan Perubahan' : 'Tambah AE'}</button>{editingAeId && <button type="button" className="secondary" onClick={()=>{setEditingAeId(null);setForm({spv_id:spv[0]?.id || '',name:'',level:'PRO'});}}>Batal Edit</button>}</form></section><section className="panel"><h2>Daftar AE</h2><div className="table-wrap"><table><thead><tr><th>Nama</th><th>Level</th><th>SPV</th><th>Aksi</th></tr></thead><tbody>{ae.map(x=><tr key={x.id}><td>{x.name}</td><td>{x.level}</td><td>{x.spv?.name}</td><td><button className="secondary" type="button" onClick={()=>startEditAE(x)}>Edit</button></td></tr>)}</tbody></table></div></section></>}
     {tab==='spv' && <><section className="panel form-panel"><h2>{editingSpvId ? 'Edit SPV' : 'Tambah SPV'}</h2><form onSubmit={saveSPV}><label>Nama SPV<input value={spvForm.name} onChange={e=>setSpvForm({...spvForm,name:e.target.value})} placeholder="Masukkan nama SPV" required /></label><button className="primary"><Plus size={16}/> {editingSpvId ? 'Simpan Perubahan' : 'Tambah SPV'}</button>{editingSpvId && <button type="button" className="secondary" onClick={()=>{setEditingSpvId(null);setSpvForm({name:''});}}>Batal Edit</button>}</form></section><section className="panel"><h2>Daftar SPV</h2><div className="table-wrap"><table><thead><tr><th>Nama SPV</th><th>Aksi</th></tr></thead><tbody>{spv.map(person=><tr key={person.id}><td>{person.name}</td><td><button className="secondary" type="button" onClick={()=>startEditSPV(person)}>Edit</button></td></tr>)}{!spv.length && <tr><td colSpan="2">Belum ada data SPV.</td></tr>}</tbody></table></div></section></>}
     {tab==='report' && <section className="panel"><h2>Ranking SO Bulan Ini</h2>{ranking.map((x,i)=><div className="rank" key={x.id}><b>#{i+1} {x.name}</b><span>{x.level} · {x.spv?.name}</span><strong>{x.so} SO</strong></div>)}</section>}
     <footer>ISP Sales Performance • Data tersimpan di Supabase</footer></main></div>;
