@@ -11,3 +11,75 @@
 .sidebar{max-height:100vh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#75b9e9 #073b78}.sidebar::-webkit-scrollbar{width:7px}.sidebar::-webkit-scrollbar-track{background:#073b78}.sidebar::-webkit-scrollbar-thumb{background:#75b9e9;border-radius:10px}.sidebar .logout{position:sticky;bottom:0;flex-shrink:0;background:#073b78}@media(max-width:900px){.sidebar{max-height:40vh;overflow-y:auto;overflow-x:auto;flex-wrap:wrap;align-content:flex-start}}
 
 .stat-button{width:100%;text-align:left;color:inherit;font:inherit;cursor:pointer;transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease}.stat-button:hover{transform:translateY(-3px);border-color:#1689db;box-shadow:0 10px 24px #0878d126}.stat-button:focus-visible{outline:3px solid #22a6f2;outline-offset:3px}.stat-button span small{color:#0878d1;font-size:11px;font-weight:700;margin-left:3px}
+
+
+/* Mobile layout improvements */
+html{scroll-behavior:smooth}
+body{overflow-x:hidden}
+button{touch-action:manipulation}
+@media(max-width:900px){
+ .app{display:flex;flex-direction:column}
+ .sidebar{position:sticky;top:0;z-index:50;width:100%;height:auto;min-height:0;max-height:none;padding:9px 12px;display:flex;flex-direction:row;flex-wrap:nowrap;align-items:center;gap:7px;overflow-x:auto;overflow-y:hidden;white-space:nowrap;border:0;border-bottom:1px solid #0a4d8b;box-shadow:0 4px 14px #123b7020}
+ .sidebar>small{display:none}
+ .sidebar .brand-logo{flex:0 0 auto;margin-right:5px}
+ .sidebar .brand-logo svg{width:34px;height:30px}
+ .sidebar .brand-logo strong{font-size:13px}
+ .sidebar .brand-logo small{font-size:8px;letter-spacing:2px}
+ .sidebar .nav{flex:0 0 auto;padding:10px 12px;font-size:13px;min-height:40px}
+ .sidebar .logout{position:static;margin:0;flex:0 0 auto;background:transparent}
+ .content{width:100%;max-width:none;margin:0;padding:18px 16px 26px}
+ .content header{gap:12px;align-items:center;margin-bottom:20px}
+ .content header h1{font-size:clamp(21px,4vw,28px)}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+ .stat{min-width:0;padding:15px}
+ .stat strong{font-size:26px}
+ .panel{padding:18px;margin-bottom:16px}
+ .table-wrap{width:100%;overflow-x:auto;-webkit-overflow-scrolling:touch}
+ table{min-width:620px}
+ th,td{padding:12px 10px;font-size:13px;white-space:nowrap}
+ .form-panel form{grid-template-columns:repeat(2,minmax(0,1fr));gap:0 14px}
+ input,select,textarea{min-height:44px;font-size:16px}
+ .primary,.secondary{min-height:42px}
+}
+@media(max-width:560px){
+ .sidebar{padding:8px 9px;gap:6px}
+ .sidebar .brand-logo{gap:5px;margin-right:2px}
+ .sidebar .brand-logo svg{width:29px;height:27px}
+ .sidebar .brand-logo strong{font-size:11px}
+ .sidebar .brand-logo small{font-size:7px;letter-spacing:1.5px}
+ .sidebar .nav{font-size:12px;padding:9px 10px;min-height:38px}
+ .content{padding:15px 11px 22px}
+ .content header{align-items:flex-start;flex-wrap:wrap}
+ .content header>div{min-width:0;flex:1 1 100%}
+ .content header h1{font-size:22px;line-height:1.2;margin-top:7px}
+ .content header .eyebrow{font-size:9px;letter-spacing:1px}
+ .content header>.secondary{margin-left:auto}
+ .cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .stat{padding:11px;border-radius:12px;gap:7px}
+ .stat svg{width:19px;height:19px}
+ .stat span{font-size:11px;line-height:1.35}
+ .stat span small{display:block;margin:3px 0 0;font-size:10px}
+ .stat strong{font-size:23px}
+ .panel{padding:14px 12px;border-radius:12px}
+ h2{font-size:17px;margin-bottom:13px}
+ .form-panel form{grid-template-columns:1fr}
+ .form-panel label{margin:10px 0;font-size:13px}
+ .form-panel form button{width:100%;margin:8px 0}
+ .section-head{align-items:flex-start;gap:9px;flex-wrap:wrap}
+ .rank{gap:8px;padding:13px 0}
+ .rank b,.rank strong{font-size:13px}
+ .rank span{font-size:12px}
+ .export-actions{display:grid;grid-template-columns:1fr;gap:9px}
+ .export-actions button{width:100%}
+ .coaching-item{padding:14px 0}
+ .coaching-item p{font-size:13px}
+ footer{padding:20px 8px}
+ .login{padding:20px 15px}
+}
+@media(max-width:360px){
+ .content{padding-left:9px;padding-right:9px}
+ .cards{gap:7px}
+ .stat{padding:9px}
+ .stat strong{font-size:21px}
+ .sidebar .brand-logo span{display:none}
+}
