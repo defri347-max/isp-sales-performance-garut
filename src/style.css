@@ -7,3 +7,5 @@
 @media(max-width:560px){.export-actions{display:grid}.export-actions button{width:100%}}
 
 .signup-toggle{width:100%;margin-top:12px}
+
+.sidebar{max-height:100vh;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:#75b9e9 #073b78}.sidebar::-webkit-scrollbar{width:7px}.sidebar::-webkit-scrollbar-track{background:#073b78}.sidebar::-webkit-scrollbar-thumb{background:#75b9e9;border-radius:10px}.sidebar .logout{position:sticky;bottom:0;flex-shrink:0;background:#073b78}@media(max-width:900px){.sidebar{max-height:40vh;overflow-y:auto;overflow-x:auto;flex-wrap:wrap;align-content:flex-start}}
