@@ -14,6 +14,8 @@ export default function App() {
   const [entries, setEntries] = useState([]);
   const [targets, setTargets] = useState([]);
   const [tab, setTab] = useState('dashboard');
+  const [spvForm, setSpvForm] = useState({ name: '' });
+const [editingSpvId, setEditingSpvId] = useState(null);
   const [loading, setLoading] = useState(false);
   const [message, setMessage] = useState('');
   const [form, setForm] = useState({ spv_id: '', name: '', level: 'PRO' });
