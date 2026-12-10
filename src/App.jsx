@@ -7,17 +7,11 @@ const today = new Date().toISOString().slice(0, 10);
 
 function BrandLogo({ compact = false }) {
   return <div className={compact ? 'brand-logo compact' : 'brand-logo'}>
-    <svg viewBox="0 0 64 54" role="img" aria-label="Logo Domba WiFi Sales Monitoring">
-      <g fill="none" stroke="#dce7f2" strokeWidth="3.2" strokeLinecap="round">
-        <path d="M22 9 Q32 -1 42 9"/><path d="M26 14 Q32 8 38 14"/>
-      </g>
-      <g fill="#f4f7fb" stroke="#aebdce" strokeWidth="1.5">
-        <circle cx="19" cy="25" r="9"/><circle cx="29" cy="19" r="10"/><circle cx="40" cy="22" r="10"/><circle cx="47" cy="29" r="8"/><circle cx="18" cy="34" r="8"/>
-      </g>
-      <path d="M18 28 Q13 35 17 43 Q22 51 33 50 Q45 50 49 41 Q52 32 44 27 Q39 23 31 25 Q23 24 18 28Z" fill="#64758b" stroke="#40536b" strokeWidth="1.5"/>
-      <path d="M18 31 L9 27 L12 39 L20 39 M46 31 L55 27 L52 39 L44 39" fill="#8797aa" stroke="#40536b" strokeWidth="1.5" strokeLinejoin="round"/>
-      <ellipse cx="27" cy="36" rx="2" ry="2.5" fill="#f8fbff"/><ellipse cx="39" cy="36" rx="2" ry="2.5" fill="#f8fbff"/>
-      <ellipse cx="33" cy="42" rx="4" ry="2.8" fill="#dce7f2"/><path d="M30 45 Q33 48 36 45" fill="none" stroke="#26384e" strokeWidth="1.3" strokeLinecap="round"/>
+    <svg viewBox="0 0 64 54" role="img" aria-label="XL Home WiFi icon">
+      <path d="M7 18 Q32 -3 57 18" fill="none" stroke="#dce7f2" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M15 27 Q32 12 49 27" fill="none" stroke="#aebdce" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M23 36 Q32 28 41 36" fill="none" stroke="#f4f7fb" strokeWidth="5" strokeLinecap="round"/>
+      <circle cx="32" cy="46" r="4.5" fill="#f4f7fb"/>
     </svg>
     <span><strong>SALES MONITORING</strong><small>XL HOME GARUT</small></span>
   </div>;
