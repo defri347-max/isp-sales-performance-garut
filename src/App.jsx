@@ -140,7 +140,9 @@ function startEditSPV(person) {
 
   async function saveTarget(aeId) {
     const saved = targets.find(t => t.ae_id === aeId && t.target_month === monthPrefix + '-01');
-    const value = Number(targetDrafts[aeId] ?? saved?.target_so);
+    const rawValue = targetDrafts[aeId] ?? saved?.target_so;
+    if (rawValue === '' || rawValue == null) { setMessage('Isi target SO terlebih dahulu.'); return; }
+    const value = Number(rawValue);
     if (!Number.isFinite(value) || value < 0) { setMessage('Target SO harus berupa angka 0 atau lebih.'); return; }
     const { error } = await supabase.from('monthly_targets').upsert(
       { ae_id: aeId, target_month: monthPrefix + '-01', target_so: value },
