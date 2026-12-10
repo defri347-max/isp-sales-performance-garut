@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { supabase } from './supabase';
 import { Activity, Users, Target, TrendingUp, LogOut, Plus, RefreshCw } from 'lucide-react';
 
