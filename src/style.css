@@ -254,3 +254,6 @@ button:focus-visible{outline:3px solid #8da1b8;outline-offset:2px}
 .brand-logo strong{color:#60a5fa}
 .brand-logo small{color:#93c5fd}
 .brand-logo svg{filter:drop-shadow(0 2px 5px #00000020)}
+
+/* Mobile menu visibility fix */
+@media(max-width:900px){.sidebar{position:relative!important;top:auto!important;display:flex!important;flex-wrap:wrap!important;align-items:center!important;justify-content:flex-start!important;max-height:none!important;height:auto!important;overflow:visible!important;white-space:normal!important;padding:10px!important;gap:6px!important}.sidebar .brand-logo{flex:0 0 100%!important;margin:0 0 4px!important}.sidebar .brand-logo span{display:flex!important}.sidebar .nav{flex:0 0 auto!important;white-space:nowrap!important}.sidebar .logout{margin:0!important;position:static!important}}
