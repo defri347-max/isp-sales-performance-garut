@@ -116,3 +116,109 @@ th{background:#f2f5f8}
 .panel{border-color:#dce3eb;box-shadow:0 8px 24px #344a6309}
 .rank strong{color:#526b86}
 @media(max-width:900px){.sidebar{background:linear-gradient(90deg,#344b65,#26384d);border-bottom:1px solid #26384d}}
+
+
+/* FINAL UI POLISH — XL HOME GARUT | navy & slate */
+:root{
+  color-scheme:light;
+  --navy:#172b45;
+  --navy-2:#223b59;
+  --slate:#52677f;
+  --slate-2:#71849a;
+  --surface:#ffffff;
+  --canvas:#f1f4f8;
+  --line:#dce3eb;
+  --muted:#78889b;
+  --accent:#647f9d;
+}
+html{scroll-behavior:smooth}
+body{background:var(--canvas);color:#344256}
+.app{background:var(--canvas)}
+.sidebar{
+  background:linear-gradient(180deg,#203750 0%,#172b45 100%);
+  border-right:1px solid #172b45;
+  box-shadow:5px 0 24px #172b4514;
+}
+.sidebar>small{color:#b9c7d6}
+.brand-logo{color:#fff}
+.brand-logo small{color:#c5d1dd}
+.nav{color:#dce5ee;transition:background .18s ease,color .18s ease,transform .18s ease}
+.nav.active{background:#ffffff20;color:#fff;box-shadow:inset 3px 0 #b8c8d8}
+.nav:hover{background:#ffffff16;color:#fff}
+.content{color:#344256}
+.content header{gap:16px}
+h1{color:var(--navy);letter-spacing:-.45px}
+h2{color:#30465f}
+.eyebrow{color:#71849a}
+.panel,.stat{
+  background:var(--surface);
+  border:1px solid var(--line);
+  border-radius:15px;
+  box-shadow:0 5px 18px #243b5309;
+}
+.panel{padding:22px}
+.stat{
+  border-top:3px solid #8396aa;
+  padding:19px;
+  transition:transform .18s ease,box-shadow .18s ease;
+}
+.stat:hover{box-shadow:0 9px 24px #243b5312}
+.stat strong{color:var(--navy);font-variant-numeric:tabular-nums}
+.stat span{color:var(--muted)}
+.stat svg{color:var(--slate)}
+.stat-button:hover{border-color:#91a2b5;box-shadow:0 9px 22px #243b5317}
+.primary{
+  background:var(--navy-2);
+  color:#fff;
+  border-radius:10px;
+  box-shadow:0 3px 9px #172b451c;
+  transition:background .18s ease,transform .18s ease;
+}
+.primary:hover{background:#172b45;transform:translateY(-1px)}
+.secondary{
+  background:#edf1f5;
+  color:#344c66;
+  border:1px solid #d5dee7;
+  border-radius:10px;
+}
+input,select,textarea{
+  background:#fbfcfd;
+  border:1px solid #d5dee7;
+  border-radius:10px;
+  color:#344256;
+}
+input:focus,select:focus,textarea:focus{
+  border-color:#71869e;
+  box-shadow:0 0 0 3px #71869e1c;
+}
+.form-panel label,.login label{color:#435970}
+table{border-collapse:separate;border-spacing:0}
+th{background:#f1f4f7;color:#60748a}
+td{color:#344b63}
+th:first-child{border-radius:8px 0 0 0}
+th:last-child{border-radius:0 8px 0 0}
+tbody tr:hover td{background:#f8fafc}
+.pill{background:#e8edf3;color:#465f79}
+.pill.low{background:#fff0ed;color:#bd4938}
+.pill.good{background:#e8f4ed;color:#32704c}
+.notice{background:#eef2f6;border:1px solid #d9e1e9;color:#435b74;border-radius:10px}
+.rank{border-bottom:1px solid #e8edf2}
+.rank strong{color:#526b86}
+.coaching-item{border-bottom-color:#e5ebf1}
+footer{color:#8795a5}
+.sidebar .logout{background:transparent}
+button:focus-visible{outline:3px solid #8da1b8;outline-offset:2px}
+@media(max-width:900px){
+  .sidebar{
+    background:linear-gradient(90deg,#203750,#172b45);
+    box-shadow:0 4px 16px #172b4520;
+  }
+  .sidebar .nav.active{box-shadow:inset 0 -3px #c4d1de}
+  .content{padding-top:20px}
+}
+@media(max-width:560px){
+  .panel{padding:15px 13px}
+  .stat{padding:12px 10px}
+  .content header h1{letter-spacing:-.3px}
+  .sidebar .nav{border-radius:8px}
+}
