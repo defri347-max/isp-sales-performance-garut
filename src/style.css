@@ -222,3 +222,28 @@ button:focus-visible{outline:3px solid #8da1b8;outline-offset:2px}
   .content header h1{letter-spacing:-.3px}
   .sidebar .nav{border-radius:8px}
 }
+
+/* LOGIN PAGE — solid blue XL Home look */
+.center{
+  background:linear-gradient(145deg,#0756a2 0%,#0879c9 52%,#0b5fa8 100%);
+}
+.center .login{
+  background:#ffffff;
+  border:1px solid #d8e8f7;
+  box-shadow:0 18px 48px #062d5740;
+}
+.center .login h1{color:#123f70}
+.center .login p{color:#627f9d}
+.center .login .primary{
+  background:#086fc0;
+  color:#fff;
+}
+.center .login .primary:hover{background:#07599c}
+.center .login input{
+  background:#f6faff;
+  border-color:#c9dced;
+}
+.center .login input:focus{
+  border-color:#1689db;
+  box-shadow:0 0 0 3px #1689db22;
+}
