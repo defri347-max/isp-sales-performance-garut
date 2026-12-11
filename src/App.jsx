@@ -8,10 +8,10 @@ const today = new Date().toISOString().slice(0, 10);
 function BrandLogo({ compact = false }) {
   return <div className={compact ? 'brand-logo compact' : 'brand-logo'}>
     <svg viewBox="0 0 64 54" role="img" aria-label="XL Home WiFi icon">
-      <path d="M7 18 Q32 -3 57 18" fill="none" stroke="#dce7f2" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M15 27 Q32 12 49 27" fill="none" stroke="#aebdce" strokeWidth="5" strokeLinecap="round"/>
-      <path d="M23 36 Q32 28 41 36" fill="none" stroke="#f4f7fb" strokeWidth="5" strokeLinecap="round"/>
-      <circle cx="32" cy="46" r="4.5" fill="#f4f7fb"/>
+      <path d="M7 18 Q32 -3 57 18" fill="none" stroke="#60a5fa" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M15 27 Q32 12 49 27" fill="none" stroke="#3b82f6" strokeWidth="5" strokeLinecap="round"/>
+      <path d="M23 36 Q32 28 41 36" fill="none" stroke="#93c5fd" strokeWidth="5" strokeLinecap="round"/>
+      <circle cx="32" cy="46" r="4.5" fill="#93c5fd"/>
     </svg>
     <span><strong>SALES MONITORING</strong><small>XL HOME GARUT</small></span>
   </div>;
