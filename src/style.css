@@ -247,3 +247,10 @@ button:focus-visible{outline:3px solid #8da1b8;outline-offset:2px}
   border-color:#1689db;
   box-shadow:0 0 0 3px #1689db22;
 }
+
+
+/* XL HOME GARUT BRAND — blue WiFi icon and blue lettering */
+.brand-logo{color:#60a5fa}
+.brand-logo strong{color:#60a5fa}
+.brand-logo small{color:#93c5fd}
+.brand-logo svg{filter:drop-shadow(0 2px 5px #00000020)}
